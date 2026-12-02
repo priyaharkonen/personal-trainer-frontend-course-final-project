@@ -18,4 +18,16 @@ export function getCustomers() {
     })
 }
 
+/* Get Customer by Id */
+export function getCustomerById(){
+    return fetch(import.meta.env.VITE_API_URL + "/customers/{id}")
+    .then(response => {
+        if(!response.ok) {
+            throw new Error("Error when fetching customer");
+        }
+
+        return response.json();
+    })
+}
+
 /* ---------------- | PART 1 ENDS | ---------------- */
