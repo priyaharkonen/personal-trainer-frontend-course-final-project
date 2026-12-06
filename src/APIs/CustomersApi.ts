@@ -1,6 +1,4 @@
 import type { CustomerData } from "../types";
-
-
 /**  ----------------- | PART 1 | ------------------ *
  * Endpoints with Method 'GET':
  * - All customers: /customers

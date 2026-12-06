@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import type { TrainingDataWithCustomer,  TrainingData } from "../../types";
+import type { TrainingData } from "../../types";
 import { DataGrid } from "@mui/x-data-grid";
-import type { GridColDef, GridRenderCellParams} from "@mui/x-data-grid";
-import { getTrainings, getTrainingsWithCustomer } from "../../APIs/TrainingsApi";
+import type { GridColDef} from "@mui/x-data-grid";
+import { getTrainings } from "../../APIs/TrainingsApi";
 import { format } from "date-fns";
-import { Outlet, useOutletContext } from "react-router";
+
 
 /** SOURCES
  * 1. date-fns documantation: https://date-fns.org/docs/Getting-Started
