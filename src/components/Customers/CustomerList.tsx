@@ -3,6 +3,13 @@ import type { CustomerData } from "../../types";
 import { DataGrid } from '@mui/x-data-grid';
 import type { GridColDef } from "@mui/x-data-grid";
 import { getCustomers } from "../../APIs/CustomersApi";
+import AddCustomer from "./AddCustomer";
+import { Box } from "@mui/material";
+
+/** SOURCES
+ * 1. Box Layout https://mui.com/material-ui/react-box/
+ * 
+ */
 
 function CustomerList() {
     const [customers, setCustomers] = useState<CustomerData[] | null>();
@@ -41,6 +48,9 @@ function CustomerList() {
 
     return(
         <>
+        <Box sx={{ display: 'flex', justifyContent: 'flex-start', mb: 2 }}> {/* source: 1 */}
+            <AddCustomer  fetchCustomers={fetchCustomers} />
+        </Box>
         <div style={ {width: '100%', height: 500, marginTop: 10}}>
             <DataGrid 
                 rows={customers || []}
