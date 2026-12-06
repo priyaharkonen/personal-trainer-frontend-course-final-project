@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { CustomerData } from "../../types";
 import { addCustomer } from "../../APIs/CustomersApi";
 import { Button, Dialog, DialogActions, DialogTitle } from "@mui/material";
+import CustomerForm from './CustomerForm'
 
 
 type AddCustomerProps = {
@@ -36,7 +37,7 @@ export default function AddCustomer(props: AddCustomerProps) {
 
             <Dialog open={open} onClose={handleClose}>
                 <DialogTitle>New Customer</DialogTitle>
-                {/* CustomerForm here */}
+                <CustomerForm customer={customer} setCustomer={setCustomer} />
                 <DialogActions>
                     <Button onClick={handleClose}></Button>
                     <Button onClick={handleSubmit}>
