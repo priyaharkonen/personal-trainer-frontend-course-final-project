@@ -8,13 +8,13 @@ function CustomerList() {
     const [customers, setCustomers] = useState<CustomerData[] | null>();
     
     const columns: GridColDef[] = [
-        { field: 'firstname', headerName: 'First Name', flex: 1, minWidth: 120},
-        { field: 'lastname', headerName: 'Last Name', flex: 1, minWidth: 120},
-        { field: 'streetaddress', headerName: 'Street', flex:1, minWidth: 170},
-        { field: 'postcode', headerName: 'Postal Code', flex:1, width: 120},
-        { field: 'city', headerName: 'City', flex: 1,  minWidth: 110},
-        { field: 'email', headerName: 'Email', width: 180},
-        { field: 'phone', headerName: 'Phone', width: 140},
+        { field: 'firstname', headerName: 'First Name'},
+        { field: 'lastname', headerName: 'Last Name'},
+        { field: 'streetaddress', headerName: 'Street', flex:1, width: 140},
+        { field: 'postcode', headerName: 'Postcode'},
+        { field: 'city', headerName: 'City'},
+        { field: 'email', headerName: 'Email', width: 160},
+        { field: 'phone', headerName: 'Phone', width: 120},
         { 
             field: '_links.customer.href',
             headerName: ' ',

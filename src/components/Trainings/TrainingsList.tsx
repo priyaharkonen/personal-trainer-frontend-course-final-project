@@ -1,28 +1,52 @@
 import { useState, useEffect } from "react";
-import type { TrainingData, TrainingDataWithCustomer } from "../../types";
+import type { TrainingDataWithCustomer,  TrainingData } from "../../types";
 import { DataGrid } from "@mui/x-data-grid";
-import type { GridColDef } from "@mui/x-data-grid";
-import { getTrainings } from "../../APIs/TrainingsApi";
-import { format, compareAsc } from "date-fns";
+import type { GridColDef, GridRenderCellParams} from "@mui/x-data-grid";
+import { getTrainings, getTrainingsWithCustomer } from "../../APIs/TrainingsApi";
+import { format } from "date-fns";
+import { Outlet, useOutletContext } from "react-router";
 
+/** SOURCES
+ * 1. date-fns documantation: https://date-fns.org/docs/Getting-Started
+ * 2. MUI Data Grid CSV Export: https://mui.com/x/react-data-grid/export/?utm_source=chatgpt.com
+ * 
+ */
 
 function TrainingsList() {
     const [trainings, setTrainings] = useState<TrainingData[] | null>();
 
     const columns: GridColDef[] = [
-        {field: 'date', headerName: 'Date', minWidth: 150},
-        {field: 'duration', headerName: 'Duration', minWidth:110},
-        {field: 'activity', headerName: 'Activity', minWidth: 140},
+        {
+            field: 'date', 
+            headerName: 'Date', 
+            valueFormatter: (value) => format(new Date(value), "MM/dd/yyyy hh:mm"), /* sources: 1,2 */
+            width: 150
+        },
+
+        {
+            field: 'duration', 
+            headerName: 'Duration',
+            valueFormatter: (value) => `${value} minutes` /* source: 2 */
+        }, 
+
+        {
+            field: 'activity', 
+            headerName: 'Activity', 
+            width: 150
+        },
+
         {
             field: '_links.training.href',
-            headerName: 'Training',
-            minWidth: 120
+            headerName: 'Session',
+            width: 150
 
         },
+
         {
             field:  '_links.customer.href',
             headerName: 'Customer',
-            minWidth: 160
+            width: 160,
+       
         }
     ]
 
