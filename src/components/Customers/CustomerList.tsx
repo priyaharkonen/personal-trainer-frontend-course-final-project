@@ -63,12 +63,17 @@ function CustomerList() {
     }, []);
 
     const handleDelete = (url: string) => {
-    if (window.confirm('Are you sure?')) {
-        deleteCustomer(url)
-        .then(() => fetchCustomers())
-        .catch((error) => console.error(error));
+        if (window.confirm('Are you sure?')) {
+            deleteCustomer(url)
+                .then(() => {
+                    fetchCustomers();
+                    setOpen(true);
+                })
+
+                .catch(err => console.error(err));
+        }
     }
-    }
+
 
     return(
         <>

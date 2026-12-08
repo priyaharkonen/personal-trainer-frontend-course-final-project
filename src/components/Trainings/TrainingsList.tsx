@@ -1,19 +1,25 @@
 import { useState, useEffect } from "react";
 import type { TrainingData } from "../../types";
 import { DataGrid } from "@mui/x-data-grid";
-import type { GridColDef} from "@mui/x-data-grid";
-import { getTrainings } from "../../APIs/TrainingsApi";
+import type { GridColDef, GridRenderCellParams} from "@mui/x-data-grid";
+import { deleteTraining, getTrainings } from "../../APIs/TrainingsApi";
 import { format } from "date-fns";
+import AddTraining from "./AddTraining";
+import IconButton from '@mui/material/IconButton';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { Box, Snackbar} from "@mui/material";
 
 
 /** SOURCES
  * 1. date-fns documantation: https://date-fns.org/docs/Getting-Started
  * 2. MUI Data Grid CSV Export: https://mui.com/x/react-data-grid/export/?utm_source=chatgpt.com
- * 
+ * 3. Box Layout https://mui.com/material-ui/react-box/
  */
+
 
 function TrainingsList() {
     const [trainings, setTrainings] = useState<TrainingData[] | null>();
+    const [open, setOpen] = useState(false);
 
     const columns: GridColDef[] = [
         {
@@ -38,16 +44,27 @@ function TrainingsList() {
         {
             field: '_links.training.href',
             headerName: 'Session',
-            width: 150
+            width: 85
 
         },
 
         {
             field:  '_links.customer.href',
             headerName: 'Customer',
-            width: 160,
+            width: 160
        
+        },
+        {
+            field:  '_links.self.href',
+            headerName: '',
+            renderCell: (params: GridRenderCellParams) =>
+                <IconButton onClick={() => handleDelete(params.row._links.self.href)}>
+                <DeleteIcon color="error" />
+                </IconButton>,
+            width: 50
         }
+       
+        
     ]
 
     const fetchTrainings = () => {
@@ -60,8 +77,24 @@ function TrainingsList() {
         fetchTrainings();
     },[]);
 
+    const handleDelete = (url: string) => {
+        if (window.confirm('Are you sure?')) {
+            deleteTraining(url)
+                .then(() => {
+                    fetchTrainings();
+                    setOpen(true);
+                })
+
+                .catch(err => console.error(err));
+        }
+    }
+
     return(
         <>
+        <Box sx={{ display: 'flex', justifyContent: 'flex-start', mb: 2 }}> {/* source: 3 */}
+            <AddTraining  fetchTrainings={fetchTrainings} />
+        </Box>
+        
         <div style={ {width: '100%', height: 500, marginTop: 10}}>
             <DataGrid
                 rows={trainings || []}
@@ -72,6 +105,11 @@ function TrainingsList() {
             />
 
         </div>
+        <Snackbar
+            open={open}
+            message="Customer deleted successfully"
+            autoHideDuration={3000}
+        />
         </>
     )
 }

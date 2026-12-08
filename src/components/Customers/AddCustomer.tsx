@@ -36,7 +36,7 @@ export default function AddCustomer(props: AddCustomerProps) {
             </Button>
 
             <Dialog open={open} onClose={handleClose}>
-                <DialogTitle>New Customer</DialogTitle>
+                <DialogTitle sx={ {color: "black"}}>New Customer</DialogTitle>
                 <CustomerForm customer={customer} setCustomer={setCustomer} />
                 <DialogActions>
                     <Button onClick={handleClose}></Button>

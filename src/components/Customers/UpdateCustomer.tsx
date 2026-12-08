@@ -8,12 +8,12 @@ import DialogTitle from '@mui/material/DialogTitle';
 import type { CustomerData } from '../../types';
 import CustomerForm from './CustomerForm';
 
-type UpdateCustomerrProps = {
+type UpdateCustomerProps = {
   fetchCustomers: () => void;
   customerData: CustomerData;
 }
 
-export default function UpdateCustomerrProps(props: UpdateCustomerrProps) {
+export default function UpdateCustomer(props: UpdateCustomerProps) {
   const [open, setOpen] = useState(false);
   const [customer, setCustomer] = useState<CustomerData>({} as CustomerData);
 

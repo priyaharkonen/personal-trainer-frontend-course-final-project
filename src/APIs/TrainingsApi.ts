@@ -41,7 +41,7 @@ export function getTrainingsWithCustomer() {
  */
 
 /* Add Training (for customer)*/
-export function addTraining(training: TrainingDataWithCustomer){
+export function addTraining(training: TrainingData){
     return fetch(import.meta.env.VITE_API_URL + "/trainings", {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},

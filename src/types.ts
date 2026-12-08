@@ -26,6 +26,7 @@ export type TrainingData = {
     date: string;
     duration: number;
     activity: string;
+    customer?: string;
     _links?: {
         self: {
             href: string;
